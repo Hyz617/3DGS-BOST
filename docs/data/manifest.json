@@ -1,0 +1,256 @@
+{
+  "bounds_order": "x,y,z (min,max)",
+  "K_GD_units": "m³/kg",
+  "scenes": [
+    {
+      "id": "case1_shear",
+      "title": "Shear layer",
+      "subtitle": "Spatial resolution across a thin layer",
+      "bounds_mm": [
+        [
+          -25.0,
+          25.0
+        ],
+        [
+          -25.0,
+          25.0
+        ],
+        [
+          -25.0,
+          25.0
+        ]
+      ],
+      "unit_mm": 25.0,
+      "n_0": 1.000262439760785,
+      "K_GD": 0.000226,
+      "amp_min": -7.915041351225227e-05,
+      "amp_max": -3.191132407209807e-07,
+      "amp_scale": 7.915041351225227e-05,
+      "is_bipolar": false,
+      "count": 12000,
+      "byte_length": 528000,
+      "file": "case1_shear.bin",
+      "default_cmap": "Inferno",
+      "figure": "fig2_case1_mtf.png",
+      "scope": "Synthetic benchmark",
+      "metrics": {
+        "Δρ relative L2": {
+          "mean": 0.11034,
+          "sd": 0.000415
+        },
+        "Density SSIM": {
+          "mean": 0.94245,
+          "sd": 0.000455
+        },
+        "Flow EPE (px)": {
+          "mean": 0.01697,
+          "sd": 9.61e-05
+        },
+        "Gain at 2 mm": {
+          "mean": 0.42116,
+          "sd": 0.0444
+        }
+      }
+    },
+    {
+      "id": "case2_plume",
+      "title": "Thermal plume",
+      "subtitle": "Turbulent convection with an asymmetric core",
+      "bounds_mm": [
+        [
+          -25.0,
+          25.0
+        ],
+        [
+          -25.0,
+          25.0
+        ],
+        [
+          -25.0,
+          25.0
+        ]
+      ],
+      "unit_mm": 25.0,
+      "n_0": 1.000262439760785,
+      "K_GD": 0.000226,
+      "amp_min": -9.901851444737986e-05,
+      "amp_max": -1.0500974667593255e-06,
+      "amp_scale": 9.901851444737986e-05,
+      "is_bipolar": false,
+      "count": 12000,
+      "byte_length": 528000,
+      "file": "case2_plume.bin",
+      "default_cmap": "Inferno",
+      "figure": "fig3_case2_plume.png",
+      "scope": "Synthetic benchmark",
+      "metrics": {
+        "Δρ relative L2": {
+          "mean": 0.05105,
+          "sd": 0.000893
+        },
+        "Density SSIM": {
+          "mean": 0.93935,
+          "sd": 0.00219
+        },
+        "Flow EPE (px)": {
+          "mean": 0.04434,
+          "sd": 0.000399
+        },
+        "Core IoU₅₀": {
+          "mean": 0.95287,
+          "sd": 0.000833
+        }
+      }
+    },
+    {
+      "id": "case3_jet",
+      "title": "Fuel jet",
+      "subtitle": "Cold injection and localized mixing",
+      "bounds_mm": [
+        [
+          -25.0,
+          25.0
+        ],
+        [
+          -25.0,
+          25.0
+        ],
+        [
+          -25.0,
+          25.0
+        ]
+      ],
+      "unit_mm": 25.0,
+      "n_0": 1.0003,
+      "K_GD": 0.000256,
+      "amp_min": -4.771260864799842e-05,
+      "amp_max": 3.4431628591846675e-05,
+      "amp_scale": 4.771260864799842e-05,
+      "is_bipolar": true,
+      "count": 12000,
+      "byte_length": 528000,
+      "file": "case3_jet.bin",
+      "default_cmap": "RdBu Bipolar",
+      "figure": "fig4_case3_jet.png",
+      "scope": "Synthetic benchmark",
+      "metrics": {
+        "Δρ relative L2": {
+          "mean": 0.09235,
+          "sd": 0.000409
+        },
+        "Density SSIM": {
+          "mean": 0.99748,
+          "sd": 5.76e-05
+        },
+        "Flow EPE (px)": {
+          "mean": 0.00364,
+          "sd": 0.000173
+        },
+        "PSNR (dB)": {
+          "mean": 45.58,
+          "sd": 0.0384
+        }
+      }
+    },
+    {
+      "id": "case4_spray",
+      "title": "Spray flame",
+      "subtitle": "High-pressure spray at 8 ms · 6 MPa",
+      "bounds_mm": [
+        [
+          -20.0,
+          20.0
+        ],
+        [
+          -30.0,
+          30.0
+        ],
+        [
+          -20.0,
+          20.0
+        ]
+      ],
+      "unit_mm": 30.0,
+      "n_0": 1.00582304,
+      "K_GD": 0.000248,
+      "amp_min": -0.0010807918151840568,
+      "amp_max": 0.003469783579930663,
+      "amp_scale": 0.003469783579930663,
+      "is_bipolar": true,
+      "count": 12000,
+      "byte_length": 528000,
+      "file": "case4_spray.bin",
+      "default_cmap": "RdBu Bipolar",
+      "figure": "fig5_case4_spray.png",
+      "scope": "8 ms frame",
+      "metrics": {
+        "Δρ relative L2": {
+          "mean": 0.081,
+          "sd": 0.000285
+        },
+        "Density SSIM": {
+          "mean": 0.99761,
+          "sd": 9.18e-06
+        },
+        "Flow EPE (px)": {
+          "mean": 0.11094,
+          "sd": 0.00258
+        },
+        "RMSE (kg/m³)": {
+          "mean": 0.14413,
+          "sd": 0.000507
+        }
+      }
+    },
+    {
+      "id": "case7_bunsen",
+      "title": "Bunsen flame",
+      "subtitle": "Laboratory experiment · camera 4 held out",
+      "bounds_mm": [
+        [
+          -20.0,
+          44.0
+        ],
+        [
+          -26.0,
+          34.0
+        ],
+        [
+          -32.0,
+          32.0
+        ]
+      ],
+      "unit_mm": 32.0,
+      "n_0": 1.00027,
+      "K_GD": null,
+      "amp_min": -4.651380004361272e-05,
+      "amp_max": -2.971085848457733e-07,
+      "amp_scale": 4.651380004361272e-05,
+      "is_bipolar": false,
+      "count": 12000,
+      "byte_length": 528000,
+      "file": "case7_bunsen.bin",
+      "default_cmap": "Inferno",
+      "figure": "fig7_case7_real_flame.png",
+      "scope": "Nine held-out cameras, equally weighted",
+      "metrics": {
+        "Flow EPE (px)": {
+          "mean": 0.13813641998502943,
+          "sd": 0.00015843191947520735
+        },
+        "Flow SSIM": {
+          "mean": 0.770095502152855,
+          "sd": 0.0006042474720620198
+        },
+        "Pearson r": {
+          "mean": 0.9679680223818179,
+          "sd": 0.0001286843597613756
+        },
+        "Interior EPE (px)": {
+          "mean": 0.1284628567241487,
+          "sd": 0.00032095013387900285
+        }
+      }
+    }
+  ]
+}

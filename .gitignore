@@ -1,0 +1,24 @@
+# System and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.log
+*.tmp
+
+# Build sources, training artifacts and local environments
+*.py
+*.pyc
+*.cu
+*.cpp
+*.pth
+*.ckpt
+*.npz
+*.npy
+__pycache__/
+.venv/
+node_modules/
+_site/
+.jekyll-cache/
