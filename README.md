@@ -14,7 +14,7 @@ Shanghai Jiao Tong University · University of Science and Technology of China
 
 <sub>* Corresponding author · <a href="mailto:cweiwei@sjtu.edu.cn">cweiwei@sjtu.edu.cn</a></sub>
 
-[Viewer](#interactive-3d-viewer) · [Showcase](#volumetric-showcase) · [Comparisons](#static-baseline-comparisons) · [Architecture](#architecture) · [Results](#key-benchmark-results) · [Release](#code--data-release) · [Contact](#contact)
+[Viewer](#interactive-3d-viewer) · [Showcase](#volumetric-showcase) · [Comparisons](#static-baseline-comparisons) · [Architecture](#architecture) · [Release](#code--data-release) · [Contact](#contact)
 
 </div>
 
@@ -61,30 +61,6 @@ The starred NeRIF images show a 1,300-step example. The nine-camera statistics u
 Multi-view images measure how a refractive disturbance displaces the background. 3DGS-BOST represents the change in refractive index as a sum of signed, anisotropic Gaussians. Integrating their gradients along camera rays gives a closed-form prediction of the deflection in each view.
 
 ![Reconstruction pipeline and analytic projection of anisotropic Gaussians](assets/figures/fig1_architecture.png)
-
-## Key Benchmark Results
-
-The tables summarize the benchmark reconstructions reported in the manuscript across six synthetic benchmarks and a nine-camera premixed methane–air Bunsen flame experiment (all runtime and memory numbers measured on an NVIDIA L4 GPU).
-
-| Synthetic benchmark | Relative $L_2$ of $\Delta\rho$ ↓ | Density SSIM ↑ | Held-out EPE (px) ↓ | L4 Time (s) ↓ | Peak VRAM (GiB) ↓ |
-|:---|---:|---:|---:|---:|---:|
-| Case 1 · Oblique shear layer ($160^3$) | **0.1103** | 0.9425 | 0.0170 | 64.9 | 1.15 |
-| Case 2 · Turbulent thermal plume ($160^3$) | **0.0510** | 0.9394 | 0.0443 | 64.1 | 1.29 |
-| Case 3 · Isothermal fuel jet ($64^3$) | **0.0924** | **0.9975** | **0.0036** | 52.6 | 1.67 |
-| Case 4 · 6 MPa spray flame (8 ms / 5-frame mean) | **0.0810 / 0.0872** | **0.9976 / 0.9969** | **0.1109 / 0.1175** | 67.3 | 1.50 |
-
-For the real premixed methane–air Bunsen flame, each of the nine cameras is withheld in turn for leave-one-camera-out optical-flow validation:
-
-| Method (Laboratory flame, 9-camera leave-one-out) | Flow EPE (px) ↓ | Flow SSIM ↑ | Pearson $r$ ↑ | L4 Time (s) ↓ | Peak VRAM (GiB) ↓ |
-|:---|---:|---:|---:|---:|---:|
-| **3DGS-BOST** | 0.1381 | 0.7701 | 0.9680 | **75.5** | 1.16 |
-| NeRIF | **0.1314** | **0.7728** | **0.9724** | 1629.0 | 9.20 |
-| Tikhonov ($100^3$) | 0.3620 | 0.5042 | 0.8015 | 276.2 | 11.98 |
-| SART ($100^3$) | 0.3320 | 0.5227 | 0.8269 | 219.7 | 12.46 |
-| ART ($100^3$) | 0.3004 | 0.5359 | 0.8574 | 468.3 | **0.22** |
-| Landweber ($100^3$) | 0.2972 | 0.5523 | 0.8641 | 1380.6 | 12.03 |
-
-Under a sparser **5-training-view / 4-held-out-view** split of the same real flame on an NVIDIA L4, **3DGS-BOST** exhibits zero degradation (**0.1289 px** EPE, **0.7775** Flow SSIM — surpassing NeRIF's **0.7759** — in **80.4 s** and **1.14 GiB**), whereas NeRIF degrades to **0.1281 px** EPE and **0.7759** Flow SSIM in **1574.8 s** (**19.6×** slower) and **9.18 GiB** (**8.0×** higher VRAM).
 
 ## Code & Data Release
 
